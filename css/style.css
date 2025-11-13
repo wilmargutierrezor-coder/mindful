@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f3ed;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.principal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.principal-contenido h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+
+.lotus-icon {
+  width: 50px;
+  height: 50px;
+  color: green;
+}
+
+.slogan {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.detalles-evento {
+  margin-bottom: 30px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.detalles-evento p {
+  margin-bottom: 6px;
+}
+
+.detalles-evento strong {
+  font-weight: 600;
+}
+
+.cta-boton {
+  background-color: #a4ac86;
+  color: white;
+  padding: 10px 40px;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+  margin: 10px 0;
+  transition: background-color 0.3s;
+  width: 100%;
+  max-width: 400px;
+}
+
+.cta-boton:hover {
+  background-color: #8d9573;
+}
+
+.caracteristicas {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.informacion-registro {
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.cuentaRegresiva-seccion {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: start;
+}
+
+.cuentaRegresiva-texto {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.cuentaRegresiva {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.cuentaRegresiva-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.cuentaRegresiva-numero {
+  background-color: #1a1a1a;
+  color: rgb(222 240 190);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: bold;
+  min-width: 40px;
+  text-align: center;
+}
+
+.cuentaRegresiva-texto-small {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #333;
+  font-weight: 500;
+}
+
+.colon {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1a1a1a;
+  padding-top: 8px;
+}
+
+.principal-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagenCircular {
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.imagenCircular img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #666;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  .contenedor {
+    padding: 10px 50px;
+  }
+
+  .principal-contenido h1 {
+    font-size: 26px;
+  }
+
+  .lotus-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .slogan {
+    font-size: 20px;
+  }
+
+  .cuentaRegresiva-seccion {
+    flex-direction: row;
+  }
+
+  .cuentaRegresiva {
+    flex-wrap: nowrap;
+  }
+
+  footer {
+    padding: 30px 50px;
+  }
+}
+
+@media (min-width: 968px) {
+  .principal {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  .principal-contenido h1 {
+    font-size: 26px;
+  }
+
+  .imagenCircular {
+    max-width: 450px;
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindful World Conference 2025</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/navegador.css" />
+  </head>
+
+  <body>
+    <!-- ENCABEZADO -->
+    <header>
+      <a class="logo" href="index.html">Mindful World Conference 2025</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+      <label for="menu-toggle" class="boton-menu">
+        <img src="imagenes/menu.svg" height="30px" width="30px" alt="Menú" />
+      </label>
+
+      <nav class="navegacion" aria-label="Menú principal">
+        <a href="sobre.html">Sobre el congreso</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="#">Ponentes</a>
+        <a href="#">Logística</a>
+        <a href="#">Registro</a>
+        <a href="#">Blog</a>
+
+        <div class="selector-idioma">
+          <label for="idioma">Idioma:</label>
+          <select id="idioma">
+            <option value="es">ESP</option>
+            <option value="en">ENG</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+      <section class="principal">
+        <article class="principal-contenido">
+          <h1>
+            MINDFUL WORLD CONFERENCE 2025
+            <img class="lotus-icon" src="imagenes/plant.svg" alt="Ícono de flor de loto" />
+          </h1>
+          <p class="slogan">La serenidad comienza con una respiración.</p>
+
+          <section class="detalles-evento">
+            <p>Te invitamos a participar en la Conferencia Internacional de Mindfulness 2025</p>
+            <p><strong>Lugar:</strong> Centro de Convenciones Plaza Mayor de Medellín, Colombia</p>
+            <p><strong>Fechas:</strong> Sábado 22 y domingo 23 de noviembre de 2025</p>
+            <p><strong>Horario:</strong> De 8:00 a.m. a 6:00 p.m. ambos días</p>
+          </section>
+
+          <p class="caracteristicas">
+            Asegura tu participación en talleres vivenciales, ponencias magistrales y sesiones guiadas de meditación.
+          </p>
+
+          <p class="informacion-registro">
+            Las inscripciones estarán abiertas del 1 al 21 de noviembre de 2025.
+          </p>
+
+          <button class="cta-boton">¡Compra tus entradas!</button>
+
+          <!-- Sección de cuenta regresiva -->
+          <section class="cuentaRegresiva-seccion" aria-label="Cuenta regresiva del evento">
+            <p class="cuentaRegresiva-texto">El evento comienza en</p>
+            <div class="cuentaRegresiva">
+              <div class="cuentaRegresiva-item">
+                <span id="dias" class="cuentaRegresiva-numero">0</span>
+                <span class="cuentaRegresiva-texto-small">días</span>
+              </div>
+              <div class="colon">:</div>
+              <div class="cuentaRegresiva-item">
+                <span id="horas" class="cuentaRegresiva-numero">0</span>
+                <span class="cuentaRegresiva-texto-small">horas</span>
+              </div>
+              <div class="colon">:</div>
+              <div class="cuentaRegresiva-item">
+                <span id="minutos" class="cuentaRegresiva-numero">0</span>
+                <span class="cuentaRegresiva-texto-small">minutos</span>
+              </div>
+              <div class="colon">:</div>
+              <div class="cuentaRegresiva-item">
+                <span id="segundos" class="cuentaRegresiva-numero">0</span>
+                <span class="cuentaRegresiva-texto-small">segundos</span>
+              </div>
+            </div>
+          </section>          
+        </article>
+
+        <aside class="principal-image">
+          <figure class="imagenCircular">
+            <img src="imagenes/meditacion.webp" alt="Persona meditando" />
+          </figure>
+        </aside>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <p>© 2025 Mindful World Conference. Todos los derechos reservados.</p>
+      <p>
+        El contenido de este sitio está protegido por las leyes internacionales
+        de propiedad intelectual.
+      </p>
+      <p>
+        Para más información, consulta nuestros 
+        <a href="#">Términos y Condiciones</a> y 
+        <a href="#">Política de Privacidad</a>.
+      </p>
+    </footer>
+    <script>
+      // Fecha del evento (22 de noviembre de 2025 a las 8:00 AM)
+      const fechaEvento = new Date("Nov 22, 2025 08:00:00").getTime();
+    
+      // Actualiza cada segundo
+      const temporizador = setInterval(function() {
+        const ahora = new Date().getTime();
+        const diferencia = fechaEvento - ahora;
+    
+        // Cálculos de tiempo
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+    
+        // Inserta los valores en el HTML
+        document.getElementById("dias").textContent = dias;
+        document.getElementById("horas").textContent = horas;
+        document.getElementById("minutos").textContent = minutos;
+        document.getElementById("segundos").textContent = segundos;
+    
+        // Cuando el evento haya comenzado
+        if (diferencia < 0) {
+          clearInterval(temporizador);
+          document.querySelector(".cuentaRegresiva-seccion").innerHTML =
+            "<p class='cuentaRegresiva-texto'>¡El evento ha comenzado!</p>";
+        }
+      }, 1000);
+    </script>    
+  </body>
+</html>

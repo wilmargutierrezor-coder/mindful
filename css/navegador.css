@@ -1,0 +1,154 @@
+header {
+  background-color: #a4ac86;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  padding-top: 70px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.boton-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.navegacion {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  height: 100vh;
+  background-color: #a4ac86;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 80px 30px 30px;
+  transition: right 0.3s ease;
+  z-index: 999;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-toggle:checked ~ .navegacion {
+  right: 0;
+}
+
+.navegacion a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: opacity 0.3s;
+  padding: 10px 0;
+}
+
+.navegacion a:hover {
+  opacity: 0.8;
+}
+
+.navegacion a:first-child {
+  background-color: white;
+  color: #333;
+  padding: 12px 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.menu-idiomas {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: none;
+}
+
+.idioma-select {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+}
+
+.idioma-select select {
+  appearance: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 14px;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  header {
+    padding: 15px 50px;
+  }
+
+  .boton-menu {
+    display: none;
+  }
+
+  .navegacion {
+    position: static;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    gap: 25px;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    z-index: auto;
+    align-items: center;
+  }
+
+  .navegacion a {
+    font-size: 15px;
+    padding: 0;
+  }
+
+  .navegacion a:first-child {
+    padding: 8px 20px;
+  }
+
+  .idioma-select {
+    max-width: 160px;
+  }
+}
